@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Bé Lớp 3 Học Đặt Tính Rồi Tính - Phép Chia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">&divide;</div>
+        <div>
+          <h1>Đặt Tính Rồi Tính &mdash; Phép Chia Lớp 3</h1>
+          <p class="subtitle">Chia số có 2&ndash;4 chữ số cho số có 1 chữ số</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="star-counter" title="Số phép tính bé đã tự giải đúng">
+          <span class="star-icon" aria-hidden="true">&#x2B50;</span>
+          <span>Điểm sao: <strong id="star-count">0</strong></span>
+        </div>
+        <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="true" title="Bật/Tắt âm thanh">
+          <span id="sound-icon">&#x1F50A;</span>
+          <span class="btn-label">Âm thanh</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="control-bar card">
+      <div class="control-top-row">
+        <div class="mode-switch" role="tablist" aria-label="Chọn chế độ học">
+          <button id="mode-guide-btn" class="mode-btn active" type="button" role="tab" aria-selected="true">
+            &#x1F4D6; Xem hướng dẫn
+          </button>
+          <button id="mode-practice-btn" class="mode-btn" type="button" role="tab" aria-selected="false">
+            &#x270F;&#xFE0F; Bé tự làm
+          </button>
+        </div>
+
+        <div class="mobile-picker-actions">
+          <button id="mobile-random-btn" class="btn btn-accent btn-compact" type="button" title="Bài ngẫu nhiên">&#x1F3B2; Ngẫu nhiên</button>
+          <button id="toggle-picker-btn" class="btn btn-soft btn-compact" type="button" aria-expanded="false" aria-controls="problem-picker-area">
+            &#x1F4DA; Chọn bài &#x25BE;
+          </button>
+        </div>
+      </div>
+
+      <div id="problem-picker-area" class="problem-picker-area is-collapsed-mobile">
+        <form id="custom-form" class="custom-problem-form" novalidate>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="dividend-input">Số bị chia (10&ndash;9999)</label>
+              <input id="dividend-input" type="number" min="10" max="9999" value="127" inputmode="numeric" />
+            </div>
+            <span class="colon-sep" aria-hidden="true">:</span>
+            <div class="input-group input-group-small">
+              <label for="divisor-input">Số chia (1&ndash;9)</label>
+              <input id="divisor-input" type="number" min="1" max="9" value="4" inputmode="numeric" />
+            </div>
+          </div>
+          <div class="form-btn-row">
+            <button class="btn btn-primary" type="submit">Đặt tính</button>
+            <button id="random-btn" class="btn btn-accent" type="button">&#x1F3B2; Ngẫu nhiên</button>
+          </div>
+        </form>
+        <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+
+        <div class="presets-inline" aria-label="Các ví dụ mẫu theo mức độ">
+          <div class="presets-header">
+            <span class="presets-title">&#x1F4DA; Chọn bài mẫu theo mức độ:</span>
+            <div id="preset-tabs" class="preset-tabs"></div>
+          </div>
+          <div id="preset-list" class="preset-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="board-card card">
+        <div class="board-top">
+          <div class="problem-pill" id="problem-title">Phép tính: 127 : 4</div>
+          <div class="step-badge" id="step-badge">Bước 1 / 7</div>
+        </div>
+
+        <div class="notebook-paper">
+          <div id="division-board" class="division-board" aria-live="polite"></div>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><i class="dot dot-dividend"></i>Số đang xét</span>
+          <span class="legend-item"><i class="dot dot-divisor"></i>Số chia</span>
+          <span class="legend-item"><i class="dot dot-quotient"></i>Thương</span>
+          <span class="legend-item"><i class="dot dot-product"></i>Tích (Nhân ngược)</span>
+          <span class="legend-item"><i class="dot dot-remainder"></i>Số dư</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section id="guide-panel" class="card guide-panel">
+          <div class="panel-header">
+            <span class="panel-tag tag-guide">Hướng dẫn từng bước</span>
+            <span id="guide-phase-pill" class="phase-pill">Chia</span>
+          </div>
+
+          <div id="guide-message" class="guide-message"></div>
+
+          <div class="guide-rule-box">
+            <strong>&#x1F4A1; Quy tắc nhớ nhanh:</strong>
+            <div class="rule-steps">
+              <span data-rule="divide">1. Chia</span>
+              <span>&rarr;</span>
+              <span data-rule="multiply">2. Nhân</span>
+              <span>&rarr;</span>
+              <span data-rule="subtract">3. Trừ</span>
+              <span>&rarr;</span>
+              <span data-rule="bringDown">4. Hạ số</span>
+            </div>
+          </div>
+
+          <div class="playback-controls">
+            <button id="prev-step-btn" class="btn btn-soft" type="button">&#x2B05;&#xFE0F; Bước trước</button>
+            <button id="next-step-btn" class="btn btn-primary" type="button">Bước tiếp &#x27A1;&#xFE0F;</button>
+          </div>
+
+          <div class="auto-controls">
+            <button id="autoplay-btn" class="btn btn-accent" type="button">&#x25B6;&#xFE0F; Tự động chạy</button>
+            <div class="speed-select">
+              <label for="speed-input">Tốc độ:</label>
+              <select id="speed-input">
+                <option value="2400">Chậm</option>
+                <option value="1500" selected>Vừa</option>
+                <option value="850">Nhanh</option>
+              </select>
+            </div>
+            <button id="reset-guide-btn" class="btn btn-ghost" type="button">&#x1F504; Từ đầu</button>
+          </div>
+        </section>
+
+        <section id="practice-panel" class="card practice-panel hidden">
+          <div class="panel-header">
+            <span class="panel-tag tag-practice">Bé tự làm</span>
+            <span id="practice-phase-pill" class="phase-pill">Chia</span>
+          </div>
+
+          <div id="practice-prompt" class="practice-prompt"></div>
+
+          <div id="practice-feedback" class="practice-feedback" aria-live="polite"></div>
+
+          <div class="keypad" aria-label="Bàn phím số cho bé">
+            <button class="key-btn" type="button" data-key="1">1</button>
+            <button class="key-btn" type="button" data-key="2">2</button>
+            <button class="key-btn" type="button" data-key="3">3</button>
+            <button class="key-btn" type="button" data-key="4">4</button>
+            <button class="key-btn" type="button" data-key="5">5</button>
+            <button class="key-btn" type="button" data-key="6">6</button>
+            <button class="key-btn" type="button" data-key="7">7</button>
+            <button class="key-btn" type="button" data-key="8">8</button>
+            <button class="key-btn" type="button" data-key="9">9</button>
+            <button class="key-btn key-clear" type="button" data-action="backspace">&#x232B; Xóa</button>
+            <button class="key-btn" type="button" data-key="0">0</button>
+            <button class="key-btn key-check" type="button" data-action="check">&#x2713; Xong</button>
+          </div>
+
+          <div class="practice-actions">
+            <button id="hint-btn" class="btn btn-soft" type="button">&#x1F4A1; Gợi ý cho bé</button>
+            <button id="reset-practice-btn" class="btn btn-ghost" type="button">&#x1F504; Làm lại bài này</button>
+          </div>
+        </section>
+
+        <section id="summary-card" class="card summary-card hidden" aria-live="polite">
+          <div class="summary-badge" id="summary-badge">&#x1F389; Tuyệt vời!</div>
+          <div id="summary-result" class="summary-result"></div>
+          <div id="summary-verify" class="summary-verify"></div>
+          <button id="next-random-btn" class="btn btn-primary full-width" type="button">&#x1F3B2; Thử bài tiếp theo</button>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

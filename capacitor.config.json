@@ -1,0 +1,8 @@
+{
+  "appId": "com.phepchia.lop3",
+  "appName": "Phép Chia Lớp 3",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
